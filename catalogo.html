@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duda Casa e Brilho — Pedido B2B</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #1a6b45;
+  --verde-light: #2d9e6b;
+  --verde-bg: #edf7f2;
+  --verde-mid: #c5e8d8;
+  --amarelo: #f5c842;
+  --text: #1a1a1a;
+  --text-mid: #555;
+  --text-light: #999;
+  --border: #e2e2e2;
+  --bg: #f9f9f7;
+  --white: #ffffff;
+  --radius: 14px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* HEADER */
+.header{background:var(--verde);padding:0;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+.header-inner{max-width:480px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:var(--amarelo);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:var(--verde);flex-shrink:0}
+.logo-text{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:#fff;line-height:1.2}
+.logo-sub{font-size:11px;color:rgba(255,255,255,0.65);font-weight:400}
+.cart-btn{background:var(--amarelo);border:none;border-radius:10px;padding:8px 14px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--verde);cursor:pointer;display:flex;align-items:center;gap:6px;transition:opacity .15s}
+.cart-btn:hover{opacity:.85}
+.cart-count{background:var(--verde);color:#fff;border-radius:50%;width:18px;height:18px;font-size:11px;display:flex;align-items:center;justify-content:center}
+
+/* HERO */
+.hero{background:var(--verde);padding:20px 20px 32px;margin-bottom:-16px}
+.hero-inner{max-width:480px;margin:0 auto}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:26px;color:#fff;line-height:1.2;margin-bottom:8px}
+.hero h1 span{color:var(--amarelo)}
+.hero p{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;margin-bottom:16px}
+.regra-pills{display:flex;gap:8px;flex-wrap:wrap}
+.rpill{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:20px;padding:5px 12px;font-size:12px;color:#fff;display:flex;align-items:center;gap:5px}
+.rpill-dot{width:6px;height:6px;border-radius:50%;background:var(--amarelo)}
+
+/* MAIN */
+.main{max-width:480px;margin:0 auto;padding:24px 16px 120px}
+
+/* SEARCH */
+.search-wrap{background:var(--white);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);margin-bottom:16px;display:flex;gap:8px;align-items:center;border:1px solid var(--border)}
+.search-icon{color:var(--text-light);font-size:16px;flex-shrink:0}
+.search-input{flex:1;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:transparent}
+.search-input::placeholder{color:var(--text-light)}
+
+/* FILTROS */
+.filtros{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}
+.filtros::-webkit-scrollbar{display:none}
+.ftag{padding:6px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--white);font-size:12px;font-weight:500;color:var(--text-mid);cursor:pointer;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.ftag.active{background:var(--verde);color:#fff;border-color:var(--verde)}
+
+/* SECTION */
+.sec-label{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;margin-top:20px}
+.sec-label:first-of-type{margin-top:0}
+
+/* PRODUTO CARD */
+.prod-card{background:var(--white);border-radius:var(--radius);border:1.5px solid var(--border);margin-bottom:10px;overflow:hidden;transition:border-color .15s}
+.prod-card.has-qty{border-color:var(--verde-light)}
+.prod-inner{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.prod-info{flex:1;min-width:0}
+.prod-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-badges{display:flex;gap:5px;margin-bottom:5px}
+.badge{font-size:10px;font-weight:500;padding:2px 7px;border-radius:5px}
+.b-proprio{background:#dcf5ea;color:#1a6b45}
+.b-revenda{background:#ddeeff;color:#1a4b8c}
+.b-especial{background:#fff3dc;color:#8c5a00}
+.preco-row{display:flex;align-items:center;gap:8px}
+.preco-de{font-size:11px;color:var(--text-light);text-decoration:line-through}
+.preco-atacado{font-size:15px;font-weight:500;color:var(--verde)}
+.qty-ctrl{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.qty-btn{width:30px;height:30px;border-radius:9px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-weight:300;line-height:1}
+.qty-btn:active{transform:scale(.92)}
+.qty-btn.add{background:var(--verde);border-color:var(--verde);color:#fff}
+.qty-num{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);min-width:20px;text-align:center}
+
+/* BOTTOM BAR */
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1.5px solid var(--border);padding:12px 16px 20px;z-index:100;display:none}
+.bottom-inner{max-width:480px;margin:0 auto}
+.bottom-status{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.bot-pills{display:flex;gap:6px}
+.bot-pill{font-size:11px;padding:3px 10px;border-radius:10px;font-weight:500}
+.bp-ok{background:var(--verde-bg);color:var(--verde)}
+.bp-warn{background:#fff3dc;color:#8c5a00}
+.bottom-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.bot-kpi{background:var(--bg);border-radius:10px;padding:8px 10px;text-align:center}
+.bot-lbl{font-size:10px;color:var(--text-light);margin-bottom:2px}
+.bot-val{font-size:14px;font-weight:600;color:var(--text)}
+.bot-val.green{color:var(--verde)}
+.enviar-btn{width:100%;padding:14px;background:var(--verde);color:#fff;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s}
+.enviar-btn:hover{opacity:.9}
+.enviar-btn:disabled{opacity:.5;cursor:not-allowed}
+.wpp-icon{width:20px;height:20px}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:20px 20px 0 0;padding:24px 20px 32px;width:100%;max-width:480px;max-height:85vh;overflow-y:auto}
+.modal-title{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text);margin-bottom:4px}
+.modal-sub{font-size:13px;color:var(--text-mid);margin-bottom:20px}
+.modal-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.modal-item:last-of-type{border-bottom:none}
+.modal-item-name{color:var(--text)}
+.modal-item-val{font-weight:500;color:var(--verde)}
+.modal-total{display:flex;justify-content:space-between;padding:12px 0 0;margin-top:8px;border-top:2px solid var(--verde-mid)}
+.modal-total span:first-child{font-family:'Syne',sans-serif;font-weight:700;font-size:15px}
+.modal-total span:last-child{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--verde)}
+.modal-nome{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;margin:16px 0 12px;background:var(--bg)}
+.modal-nome:focus{border-color:var(--verde)}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.modal-cancel{padding:13px;border-radius:12px;border:1.5px solid var(--border);background:transparent;font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:var(--text-mid);cursor:pointer}
+.modal-confirm{padding:13px;border-radius:12px;border:none;background:var(--verde);font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.empty{text-align:center;padding:40px 20px;color:var(--text-light);font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">D</div>
+      <div>
+        <div class="logo-text">Duda Casa e Brilho</div>
+        <div class="logo-sub">Catálogo B2B — Atacado</div>
+      </div>
+    </div>
+    <button class="cart-btn" onclick="abrirModal()">
+      🛒 Pedido <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Faça seu<br><span>pedido B2B</span></h1>
+    <p>Monte seu pedido, selecione os produtos e envie direto pelo WhatsApp. Simples e rápido.</p>
+    <div class="regra-pills">
+      <div class="rpill"><span class="rpill-dot"></span>Mín. 6 unidades</div>
+      <div class="rpill"><span class="rpill-dot"></span>OU R$ 60 em valor</div>
+      <div class="rpill"><span class="rpill-dot"></span>Mix livre</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" placeholder="Buscar produto..." oninput="filtrar()" id="search">
+  </div>
+
+  <div class="filtros">
+    <button class="ftag active" onclick="setFiltro('todos',this)">Todos</button>
+    <button class="ftag" onclick="setFiltro('proprio',this)">Próprios</button>
+    <button class="ftag" onclick="setFiltro('revenda',this)">Revenda</button>
+    <button class="ftag" onclick="setFiltro('limpeza',this)">Limpeza</button>
+    <button class="ftag" onclick="setFiltro('lavanderia',this)">Lavanderia</button>
+    <button class="ftag" onclick="setFiltro('utensilios',this)">Utensílios</button>
+  </div>
+
+  <div id="lista-produtos"></div>
+</div>
+
+<div class="bottom-bar" id="bottom-bar">
+  <div class="bottom-inner">
+    <div class="bottom-status">
+      <div class="bot-pills" id="bot-pills"></div>
+      <span style="font-size:11px;color:var(--text-light)" id="bot-status-txt"></span>
+    </div>
+    <div class="bottom-nums">
+      <div class="bot-kpi"><div class="bot-lbl">Unidades</div><div class="bot-val" id="bot-uni">0</div></div>
+      <div class="bot-kpi"><div class="bot-lbl">Valor total</div><div class="bot-val green" id="bot-val">R$ 0</div></div>
+      <div class="bot-kpi"><div class="bot-lbl">Itens</div><div class="bot-val" id="bot-itens">0</div></div>
+    </div>
+    <button class="enviar-btn" id="enviar-btn" onclick="abrirModal()">
+      <svg class="wpp-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.833L.057 23.943l6.304-1.453A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.372l-.36-.214-3.732.859.882-3.617-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+      Ver pedido e enviar
+    </button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="fecharModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-title">Resumo do pedido</div>
+    <div class="modal-sub">Confira os itens e informe seu nome para enviar</div>
+    <div id="modal-itens"></div>
+    <input class="modal-nome" type="text" id="nome-input" placeholder="Seu nome ou nome do negócio...">
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="document.getElementById('modal-overlay').classList.remove('open')">Voltar</button>
+      <button class="modal-confirm" onclick="enviarWhatsApp()">
+        <svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.833L.057 23.943l6.304-1.453A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.372l-.36-.214-3.732.859.882-3.617-.235-.373A9.818 9.818 0 1112 21.818z"/></svg>
+        Enviar WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const WPP = '5575991678500';
+const MIN_UNI = 6, MIN_VAL = 60;
+
+const produtos = [
+  // PRÓPRIOS — LIMPEZA
+  {nome:'Desinfetante',tipo:'proprio',cat:'limpeza',custo:1.75,varejo:3.50,atacado:2.69},
+  {nome:'Base desinfetante',tipo:'proprio',cat:'limpeza',custo:1.50,varejo:3.00,atacado:2.31},
+  {nome:'Limpa alumínio',tipo:'proprio',cat:'limpeza',custo:3.00,varejo:6.00,atacado:4.62},
+  {nome:'Limpa piso',tipo:'proprio',cat:'limpeza',custo:3.00,varejo:6.00,atacado:4.62},
+  {nome:'Cloro',tipo:'proprio',cat:'limpeza',custo:2.00,varejo:4.00,atacado:3.08},
+  // PRÓPRIOS — LAVANDERIA
+  {nome:'Amaciante',tipo:'proprio',cat:'lavanderia',custo:2.00,varejo:4.00,atacado:3.08},
+  {nome:'Pano de chão',tipo:'proprio',cat:'lavanderia',custo:2.50,varejo:5.00,atacado:3.85},
+  {nome:'Detergente',tipo:'proprio',cat:'lavanderia',custo:2.25,varejo:4.50,atacado:3.46},
+  {nome:'Lava roupas 1L',tipo:'proprio',cat:'lavanderia',custo:2.50,varejo:5.00,atacado:3.85},
+  {nome:'Lava roupas 5L',tipo:'proprio',cat:'lavanderia',custo:11.50,varejo:23.00,atacado:17.69},
+  {nome:'OMO 1L',tipo:'proprio',cat:'lavanderia',custo:3.00,varejo:6.00,atacado:4.62},
+  {nome:'OMO 5L',tipo:'proprio',cat:'lavanderia',custo:11.50,varejo:23.00,atacado:17.69},
+  {nome:'Sabão geleia 1L',tipo:'proprio',cat:'lavanderia',custo:3.00,varejo:6.00,atacado:4.62},
+  {nome:'Sabão geleia 5L',tipo:'proprio',cat:'lavanderia',custo:12.50,varejo:25.00,atacado:19.23},
+  {nome:'Ação Profunda 1L',tipo:'proprio',cat:'lavanderia',custo:3.50,varejo:7.00,atacado:5.38},
+  {nome:'Ação Profunda 5L',tipo:'proprio',cat:'lavanderia',custo:12.50,varejo:25.00,atacado:19.23},
+  {nome:'Álcool perfumado 1L',tipo:'proprio',cat:'limpeza',custo:6.00,varejo:12.00,atacado:9.23},
+  {nome:'Álcool perfumado 5L',tipo:'proprio',cat:'limpeza',custo:12.50,varejo:25.00,atacado:19.23},
+  // REVENDA — LIMPEZA
+  {nome:'Qboa',tipo:'revenda',cat:'limpeza',custo:2.10,varejo:3.00,atacado:2.63},
+  {nome:'Brilux 2L',tipo:'revenda',cat:'limpeza',custo:4.90,varejo:7.00,atacado:6.13},
+  {nome:'Combatex',tipo:'revenda',cat:'limpeza',custo:7.00,varejo:10.00,atacado:8.75},
+  {nome:'Alvejante s/ cloro',tipo:'revenda',cat:'limpeza',custo:5.60,varejo:8.00,atacado:7.00},
+  {nome:'Sabão em pó',tipo:'revenda',cat:'lavanderia',custo:3.22,varejo:4.60,atacado:4.03},
+  {nome:'Papel higiênico',tipo:'revenda',cat:'limpeza',custo:2.80,varejo:4.00,atacado:3.50},
+  {nome:'Copo descartável',tipo:'revenda',cat:'limpeza',custo:4.20,varejo:6.00,atacado:5.25},
+  {nome:'Absorvente',tipo:'revenda',cat:'limpeza',custo:2.80,varejo:4.00,atacado:3.50},
+  // REVENDA — UTENSÍLIOS
+  {nome:'Vassoura piassava',tipo:'revenda',cat:'utensilios',custo:7.00,varejo:10.00,atacado:8.75},
+  {nome:'Vassoura R$10',tipo:'revenda',cat:'utensilios',custo:7.00,varejo:10.00,atacado:8.75},
+  {nome:'Vassoura R$15',tipo:'revenda',cat:'utensilios',custo:10.50,varejo:15.00,atacado:13.13},
+  {nome:'Vassoura R$40',tipo:'revenda',cat:'utensilios',custo:28.00,varejo:40.00,atacado:35.00},
+  {nome:'Rodo',tipo:'revenda',cat:'utensilios',custo:8.40,varejo:12.00,atacado:10.50},
+  {nome:'Balde',tipo:'revenda',cat:'utensilios',custo:10.50,varejo:15.00,atacado:13.13},
+  {nome:'Bacia',tipo:'revenda',cat:'utensilios',custo:24.50,varejo:35.00,atacado:30.63},
+  {nome:'Vaso de planta',tipo:'revenda',cat:'utensilios',custo:10.50,varejo:15.00,atacado:13.13},
+  {nome:'Sandálias',tipo:'revenda',cat:'utensilios',custo:7.00,varejo:10.00,atacado:8.75},
+  // ESPECIAL
+  {nome:'Essência em óleo',tipo:'especial',cat:'limpeza',custo:4.80,varejo:8.00,atacado:6.67},
+  {nome:'Incenso',tipo:'revenda',cat:'limpeza',custo:5.60,varejo:8.00,atacado:7.00},
+];
+
+let qtds = {};
+let filtroAtivo = 'todos';
+let buscaAtiva = '';
+
+function fmt(v){ return 'R$ '+v.toFixed(2).replace('.',','); }
+
+function tipoBadge(t){
+  const map={proprio:'b-proprio',revenda:'b-revenda',especial:'b-especial'};
+  const lbl={proprio:'Próprio',revenda:'Revenda',especial:'Especial'};
+  return `<span class="badge ${map[t]}">${lbl[t]}</span>`;
+}
+
+function getProdsFiltrados(){
+  return produtos.filter(p => {
+    const matchBusca = buscaAtiva==='' || p.nome.toLowerCase().includes(buscaAtiva.toLowerCase());
+    const matchFiltro = filtroAtivo==='todos' || p.tipo===filtroAtivo || p.cat===filtroAtivo;
+    return matchBusca && matchFiltro;
+  });
+}
+
+function renderProdutos(){
+  const lista = document.getElementById('lista-produtos');
+  const prods = getProdsFiltrados();
+
+  if(prods.length===0){
+    lista.innerHTML='<div class="empty">Nenhum produto encontrado</div>';
+    return;
+  }
+
+  // Agrupar por categoria
+  const grupos = {};
+  prods.forEach(p => {
+    const key = p.cat;
+    if(!grupos[key]) grupos[key]={limpeza:'🧴 Limpeza',lavanderia:'👕 Lavanderia',utensilios:'🪣 Utensílios'}[key]||key;
+  });
+
+  const cats = [...new Set(prods.map(p=>p.cat))];
+  let html = '';
+
+  if(filtroAtivo==='todos' || filtroAtivo==='limpeza' || filtroAtivo==='lavanderia' || filtroAtivo==='utensilios'){
+    cats.forEach(cat => {
+      const catProds = prods.filter(p=>p.cat===cat);
+      const catLabel = {limpeza:'🧴 Limpeza',lavanderia:'👕 Lavanderia',utensilios:'🪣 Utensílios'}[cat]||cat;
+      html += `<div class="sec-label">${catLabel}</div>`;
+      catProds.forEach(p => {
+        const idx = produtos.indexOf(p);
+        const q = qtds[idx]||0;
+        html += `<div class="prod-card ${q>0?'has-qty':''}" id="card-${idx}">
+          <div class="prod-inner">
+            <div class="prod-info">
+              <div class="prod-name">${p.nome}</div>
+              <div class="prod-badges">${tipoBadge(p.tipo)}</div>
+              <div class="preco-row">
+                <span class="preco-de">${fmt(p.varejo)}</span>
+                <span class="preco-atacado">${fmt(p.atacado)}</span>
+              </div>
+            </div>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="setQty(${idx},-1)">−</button>
+              <span class="qty-num" id="qty-${idx}">${q}</span>
+              <button class="qty-btn add" onclick="setQty(${idx},1)">+</button>
+            </div>
+          </div>
+        </div>`;
+      });
+    });
+  } else {
+    prods.forEach(p => {
+      const idx = produtos.indexOf(p);
+      const q = qtds[idx]||0;
+      html += `<div class="prod-card ${q>0?'has-qty':''}" id="card-${idx}">
+        <div class="prod-inner">
+          <div class="prod-info">
+            <div class="prod-name">${p.nome}</div>
+            <div class="prod-badges">${tipoBadge(p.tipo)}</div>
+            <div class="preco-row">
+              <span class="preco-de">${fmt(p.varejo)}</span>
+              <span class="preco-atacado">${fmt(p.atacado)}</span>
+            </div>
+          </div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="setQty(${idx},-1)">−</button>
+            <span class="qty-num" id="qty-${idx}">${q}</span>
+            <button class="qty-btn add" onclick="setQty(${idx},1)">+</button>
+          </div>
+        </div>
+      </div>`;
+    });
+  }
+
+  lista.innerHTML = html;
+}
+
+function setQty(idx, delta){
+  qtds[idx] = Math.max(0, (qtds[idx]||0)+delta);
+  const numEl = document.getElementById('qty-'+idx);
+  const card = document.getElementById('card-'+idx);
+  if(numEl) numEl.textContent = qtds[idx];
+  if(card) card.classList.toggle('has-qty', qtds[idx]>0);
+  updateBottom();
+}
+
+function updateBottom(){
+  let totalUni=0, totalVal=0, totalItens=0;
+  produtos.forEach((p,i)=>{
+    const q=qtds[i]||0;
+    if(q>0){ totalUni+=q; totalVal+=q*p.atacado; totalItens++; }
+  });
+
+  const bar = document.getElementById('bottom-bar');
+  bar.style.display = totalUni>0 ? 'block' : 'none';
+
+  document.getElementById('bot-uni').textContent = totalUni;
+  document.getElementById('bot-val').textContent = fmt(totalVal);
+  document.getElementById('bot-itens').textContent = totalItens;
+  document.getElementById('cart-count').textContent = totalItens;
+
+  const okUni = totalUni>=MIN_UNI;
+  const okVal = totalVal>=MIN_VAL;
+  const ok = okUni||okVal;
+
+  document.getElementById('bot-pills').innerHTML = `
+    <span class="bot-pill ${okUni?'bp-ok':'bp-warn'}">${totalUni}/${MIN_UNI} un ${okUni?'✓':''}</span>
+    <span class="bot-pill ${okVal?'bp-ok':'bp-warn'}">${fmt(totalVal)}/${fmt(MIN_VAL)} ${okVal?'✓':''}</span>
+  `;
+
+  const statusTxt = document.getElementById('bot-status-txt');
+  if(ok) statusTxt.textContent = 'Preço atacado ativo ✓';
+  else {
+    const fUni = MIN_UNI-totalUni;
+    const fVal = MIN_VAL-totalVal;
+    statusTxt.textContent = `Falta ${fUni} un. ou ${fmt(fVal)}`;
+  }
+
+  document.getElementById('enviar-btn').disabled = !ok;
+}
+
+function filtrar(){
+  buscaAtiva = document.getElementById('search').value;
+  renderProdutos();
+}
+
+function setFiltro(f, el){
+  filtroAtivo = f;
+  document.querySelectorAll('.ftag').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderProdutos();
+}
+
+function abrirModal(){
+  const itens = [];
+  let total = 0;
+  produtos.forEach((p,i)=>{
+    const q=qtds[i]||0;
+    if(q>0){ itens.push({nome:p.nome,q,val:q*p.atacado}); total+=q*p.atacado; }
+  });
+  if(itens.length===0) return;
+
+  let html = itens.map(it=>`
+    <div class="modal-item">
+      <span class="modal-item-name">${it.q}x ${it.nome}</span>
+      <span class="modal-item-val">${fmt(it.val)}</span>
+    </div>`).join('');
+  html += `<div class="modal-total"><span>Total</span><span>${fmt(total)}</span></div>`;
+  document.getElementById('modal-itens').innerHTML = html;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function fecharModal(e){
+  if(e.target===document.getElementById('modal-overlay'))
+    document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function enviarWhatsApp(){
+  const nome = document.getElementById('nome-input').value.trim() || 'Cliente';
+  const itens = [];
+  let totalUni=0, totalVal=0;
+  produtos.forEach((p,i)=>{
+    const q=qtds[i]||0;
+    if(q>0){ itens.push(`• ${q}x ${p.nome} — ${fmt(q*p.atacado)}`); totalUni+=q; totalVal+=q*p.atacado; }
+  });
+
+  const msg = `🛒 *Pedido B2B — Duda Casa e Brilho*\n\n*Cliente:* ${nome}\n\n*Itens:*\n${itens.join('\n')}\n\n*Total:* ${fmt(totalVal)} (${totalUni} unidades)\n\n_Pedido feito pelo catálogo online_`;
+  const url = `https://wa.me/${WPP}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+renderProdutos();
+updateBottom();
+</script>
+</body>
+</html>
